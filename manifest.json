@@ -1,0 +1,34 @@
+{
+  "project": "city_day_to_night_sample_4775",
+  "title": "城市白昼到夜晚连续变化（BA-152 题材样片）",
+  "purpose": "能力举证样片：按 ClawHunt pid 4775 [客户代发] Blender 工程 BA-152/270 任务书题材制作，用于竞标时证明 Blender 工程与动画能力",
+  "blender_version": "5.0.0 (hash a37564c4df7a, build 2025-11-18)",
+  "render_engine": "BLENDER_EEVEE",
+  "resolution": "1280x720",
+  "fps": 24,
+  "duration_seconds": 15,
+  "total_frames": 360,
+  "author": "交付方（自主生产）",
+  "data_source": "self_produced",
+  "third_party_assets": "无第三方模型、贴图、HDRI、字体或插件；全部几何/材质/灯光由 build_city.py 程序化生成",
+  "license": "交付方拥有完整权利，可供客户评估及后续 AI 训练使用",
+  "structure": {
+    "01_project": "可编辑 Blender 源工程 + build_city.py 生成脚本",
+    "02_assets": "无外部资源（程序化生成，目录保留）",
+    "03_cache": "无仿真缓存（未使用物理模拟，目录保留）",
+    "04_render": "逐帧 PNG 渲染图（360 帧）",
+    "05_edit": "剪辑合成脚本（ffmpeg 命令见 README）",
+    "06_audio": "无音频（样片未配乐）",
+    "07_output": "最终成片 mp4",
+    "08_preview": "首/中/尾联系表与渲染核对图"
+  },
+  "editable": true,
+  "keyframes": {
+    "1": "白昼：天空浅蓝、太阳高位、窗户灯灭",
+    "90": "黄昏：天空暖橙、太阳偏低、窗户灯渐亮",
+    "180": "暮色：天空紫灰、太阳近地平线、窗户灯半亮",
+    "270": "入夜：天空深蓝、窗户灯大部亮起",
+    "360": "深夜：天空近黑、窗户灯全亮、太阳落下"
+  },
+  "note": "样片为 15 秒能力展示，非任务书正式交付件；正式投标时按任务书要求报预计成片秒数并按 25 元/秒结算。"
+}
