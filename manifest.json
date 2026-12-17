@@ -13,13 +13,13 @@
   "third_party_assets": "无第三方模型、贴图、HDRI、字体或插件；全部几何/材质/灯光由 build_city.py 程序化生成",
   "license": "交付方拥有完整权利，可供客户评估及后续 AI 训练使用",
   "structure": {
-    "01_project": "可编辑 Blender 源工程 + build_city.py 生成脚本",
+    "01_project": "city_day_to_night_v2.blend（可编辑源工程）+ build_city_v2.py 生成脚本",
     "02_assets": "无外部资源（程序化生成，目录保留）",
     "03_cache": "无仿真缓存（未使用物理模拟，目录保留）",
-    "04_render": "逐帧 PNG 渲染图（360 帧）",
+    "04_render": "v2_frame_0001-0360.png（360帧）",
     "05_edit": "剪辑合成脚本（ffmpeg 命令见 README）",
     "06_audio": "无音频（样片未配乐）",
-    "07_output": "最终成片 mp4",
+    "07_output": "city_day_to_night_v2.mp4",
     "08_preview": "首/中/尾联系表与渲染核对图"
   },
   "editable": true,
@@ -30,5 +30,13 @@
     "270": "入夜：天空深蓝、窗户灯大部亮起",
     "360": "深夜：天空近黑、窗户灯全亮、太阳落下"
   },
-  "note": "样片为 15 秒能力展示，非任务书正式交付件；正式投标时按任务书要求报预计成片秒数并按 25 元/秒结算。"
+  "note": "样片为 15 秒能力展示，非任务书正式交付件；正式投标时按任务书要求报预计成片秒数并按 25 元/秒结算。",
+  "version": "v2 — 6镜头+大范围运镜+雾缓存，贴近客户验收硬指标",
+  "blender_project": "01_project/city_day_to_night_v2.blend",
+  "generator": "01_project/build_city_v2.py",
+  "object_count": 477,
+  "shots": 6,
+  "camera_motion": "大范围：高空俯瞰下降/街道穿越/建筑环绕/屋顶横移/低空疾驰/拉远拉升",
+  "fog_cache": "24 FogCard 半透明雾片，Alpha 关键帧 0→0.18（可重建，符合\"烟有缓存或能重建\"）",
+  "style_note": "程序化低多边形写实向；非照片级写实。用途为能力举证样片，正式交付需按客户参考视频标准进一步提升材质/光照"
 }

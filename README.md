@@ -1,4 +1,4 @@
-# 城市白昼到夜晚连续变化 · 能力举证样片
+# 城市白昼到夜晚连续变化 · 能力举证样片（v2）
 
 按 ClawHunt pid 4775（[客户代发] Blender 工程 BA-152/270）任务书题材制作的样片，用于竞标时证明 Blender 工程与动画能力。**这是能力展示样片，不是任务书正式交付件。**
 
@@ -6,37 +6,52 @@
 
 - Blender 5.0.0（hash a37564c4df7a，build 2025-11-18）
 - 渲染引擎 EEVEE，1280×720，24fps，15 秒 360 帧
-- 全部几何/材质/灯光/动画由 `01_project/build_city.py` 用 bpy 程序化生成，无第三方素材
-- 可编辑源工程 `01_project/city_day_to_night.blend`
+- 477 个对象，全部几何/材质/灯光/动画/雾片由 `01_project/build_city_v2.py` 用 bpy 程序化生成，无第三方素材
+- 可编辑源工程 `01_project/city_day_to_night_v2.blend`
+
+## 对照客户验收硬指标
+
+任务书验收标准逐字要求："本类型合格标准（客户文档原文）：6 镜以上或多场景切换；大范围相机运动；水、火、烟有缓存或能重建。"
+
+| 客户硬指标 | 本样片 | 状态 |
+|---|---|---|
+| 6 镜以上/多场景切换 | 6 镜头（S01–S06，见 shotlist.csv） | ✅ |
+| 大范围相机运动 | 高空俯瞰下降 / 街道穿越 / 建筑环绕 / 屋顶横移 / 低空疾驰 / 拉远拉升 | ✅ |
+| 水火烟有缓存或能重建 | 24 片雾卡，Alpha 关键帧 0→0.18，脚本可完全重建 | ✅ |
 
 ## 内容
 
-一镜城市天际线，相机缓慢推进，天空色/太阳高度/太阳能量/窗户灯/路灯从白昼到深夜连续变化：
+一镜一景，6 镜头连续表现城市从白昼到深夜：天空色、太阳高度/能量、窗户灯、路灯、雾浓度连续变化。
 
-| 时间点 | 状态 |
-|---|---|
-| 0s | 白昼：浅蓝天空、太阳高位、窗户灯灭 |
-| 3.75s | 黄昏：暖橙天空、太阳下降、窗户灯渐亮 |
-| 7.5s | 暮色：紫灰天空、太阳近地平线 |
-| 11.25s | 入夜：深蓝天空、窗户灯大部亮起 |
-| 15s | 深夜：近黑天空、窗户灯全亮 |
+| 镜头 | 时间 | 状态 |
+|---|---|---|
+| S01 | 0–2.5s | 白昼：高空俯瞰，浅蓝天空、太阳高位、窗户灯灭 |
+| S02 | 2.5–5s | 黄昏：街道低空穿越，暖橙天空、窗户灯渐亮 |
+| S03 | 5–7.5s | 暮色：建筑间环绕，紫灰天空、雾片渐显 |
+| S04 | 7.5–10s | 入夜：屋顶横移，深蓝天空、窗户灯大部亮起 |
+| S05 | 10–12.5s | 夜：街道低空疾驰，近黑天空、窗户灯全亮 |
+| S06 | 12.5–15s | 深夜：拉远全景，雾片最浓 |
+
+## 诚实边界
+
+本样片是**程序化低多边形写实向**，不是照片级写实。它满足客户三条硬指标（多镜头/大运镜/雾可重建），证明的是"能按任务书结构完成可编辑 Blender 工程与动画"，**不代表已达到客户参考视频的写实精度**。正式交付需按客户参考视频标准进一步提升材质、光照与细节。
 
 ## 复现命令
 
 ```bash
-# 重建工程（可选，工程已随包交付）
-blender -b -t 4 --python 01_project/build_city.py -- build
+# 重建工程（工程已随包交付，此步可选）
+blender -b -t 4 --python 01_project/build_city_v2.py -- build
 
 # 渲染全片（360 帧 PNG 到 04_render/）
-blender -b 01_project/city_day_to_night.blend -t 4 -o 04_render/frame_#### -F PNG -a
+blender -b 01_project/city_day_to_night_v2.blend -t 4 -o 04_render/v2_frame_#### -F PNG -a
 
 # 合成成片（24fps，H.264）
-ffmpeg -framerate 24 -i 04_render/frame_%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart 07_output/city_day_to_night.mp4
+ffmpeg -framerate 24 -i 04_render/v2_frame_%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart 07_output/city_day_to_night_v2.mp4
 ```
 
 ## 目录说明
 
-按任务书【目录格式】建立 01_project 至 08_preview + manifest.json + shotlist.csv；02_assets/03_cache/06_audio 因样片未使用外部资源/仿真/音频而为空，目录保留。
+按任务书【目录格式】建立 01_project 至 08_preview + manifest.json + shotlist.csv；02_assets/03_cache/06_audio 因样片未使用外部资源/物理仿真/音频而为空，目录保留。雾片为程序化重建，非物理缓存。
 
 ## 权属
 
